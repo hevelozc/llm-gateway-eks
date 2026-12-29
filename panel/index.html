@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Panel del LLM Gateway</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header><h1>LLM Gateway</h1></header>
+  <main>
+    <section>
+      <h2>Claves</h2>
+      <label>Clave de equipo <input id="teamKey" type="password" autocomplete="off"></label>
+      <label>Clave de administrador <input id="adminKey" type="password" autocomplete="off"></label>
+    </section>
+    <section>
+      <h2>Chat de prueba</h2>
+      <form id="chat">
+        <label>Pregunta <textarea id="prompt" rows="3" required maxlength="4000"></textarea></label>
+        <button>Enviar</button>
+      </form>
+      <div id="answers" aria-live="polite"></div>
+    </section>
+    <section>
+      <h2>Equipos y métricas</h2>
+      <button id="refresh" type="button">Actualizar</button>
+      <div id="teams"></div>
+      <p id="metrics"></p>
+    </section>
+    <section>
+      <h2>Simulacro de falla</h2>
+      <button data-down="economico" type="button">Tumbar modelo económico</button>
+      <button data-down="capaz" type="button">Tumbar modelo capaz</button>
+      <button data-down="" type="button">Restaurar</button>
+      <p id="drill" aria-live="polite"></p>
+    </section>
+  </main>
+  <script src="app.js"></script>
+</body>
+</html>
